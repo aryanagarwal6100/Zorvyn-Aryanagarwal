@@ -1,26 +1,26 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 
 :root {
-  /* Colors - Light Theme (Default) */
-  --color-bg-primary: #f8fafc;
-  --color-bg-secondary: #ffffff;
-  --color-bg-tertiary: #f1f5f9;
+  /* Colors - Dark Theme Only (Premium Glassmorphism) */
+  --color-bg-primary: #0b0f19;
+  --color-bg-secondary: #111827;
+  --color-bg-tertiary: #1f2937;
   
-  --color-text-primary: #0f172a;
-  --color-text-secondary: #475569;
-  --color-text-tertiary: #64748b;
+  --color-text-primary: #f8fafc;
+  --color-text-secondary: #cbd5e1;
+  --color-text-tertiary: #94a3b8;
   
-  --color-border: #e2e8f0;
+  --color-border: #334155;
   
   /* Brand accents */
   --color-primary: #3b82f6; /* Blue */
-  --color-primary-hover: #2563eb;
+  --color-primary-hover: #60a5fa;
   
-  --color-success: #10b981; /* Green */
-  --color-danger: #ef4444; /* Red */
-  --color-warning: #f59e0b; /* Amber */
+  --color-success: #34d399; /* Green */
+  --color-danger: #f87171; /* Red */
+  --color-warning: #fbbf24; /* Amber */
 
-  --color-ring: rgba(59, 130, 246, 0.4);
+  --color-ring: rgba(59, 130, 246, 0.6);
   
   /* Spacing */
   --space-1: 0.25rem;
@@ -40,40 +40,13 @@
   --radius-full: 9999px;
   
   /* Shadows */
-  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.15);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -2px rgba(0, 0, 0, 0.2);
   
   /* Typography */
   --font-family: 'Inter', system-ui, -apple-system, sans-serif;
   --transition-normal: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-[data-theme='dark'] {
-  /* Colors - Dark Theme */
-  --color-bg-primary: #0b0f19;
-  --color-bg-secondary: #111827;
-  --color-bg-tertiary: #1f2937;
-  
-  --color-text-primary: #f8fafc;
-  --color-text-secondary: #cbd5e1;
-  --color-text-tertiary: #94a3b8;
-  
-  --color-border: #334155;
-  
-  --color-primary: #3b82f6;
-  --color-primary-hover: #60a5fa;
-
-  --color-success: #34d399;
-  --color-danger: #f87171;
-  --color-warning: #fbbf24;
-
-  --color-ring: rgba(59, 130, 246, 0.6);
-  
-  /* Adjusting shadows for dark mode */
-  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.2);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.15);
-  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -2px rgba(0, 0, 0, 0.2);
 }
 
 * {
@@ -89,7 +62,6 @@ body {
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  transition: background-color var(--transition-normal), color var(--transition-normal);
 }
 
 a {
@@ -219,8 +191,7 @@ input, select, textarea {
 }
 
 .BtnSecondary:hover {
-  background-color: var(--color-bg-primary);
-  border-color: var(--color-text-tertiary);
+  background-color: var(--color-border);
 }
 
 .BtnDanger {
@@ -231,20 +202,6 @@ input, select, textarea {
 .BtnDanger:hover {
   background-color: #dc2626;
 }
-
-/* Utilities */
-.text-success { color: var(--color-success); }
-.text-danger { color: var(--color-danger); }
-.text-warning { color: var(--color-warning); }
-
-.flex { display: flex; }
-.flex-col { display: flex; flex-direction: column; }
-.items-center { align-items: center; }
-.justify-between { justify-content: space-between; }
-.justify-end { justify-content: flex-end; }
-.gap-2 { gap: var(--space-2); }
-.gap-4 { gap: var(--space-4); }
-.gap-6 { gap: var(--space-6); }
 
 /* Scrollbar */
 ::-webkit-scrollbar {

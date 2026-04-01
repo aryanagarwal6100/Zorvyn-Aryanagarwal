@@ -1,6 +1,7 @@
 import React, { useMemo } from 'react';
 import { useDashboard } from '../../context/DashboardContext';
 import { Wallet, TrendingUp, TrendingDown } from 'lucide-react';
+import { motion } from 'framer-motion';
 
 const SummaryCards = () => {
   const { transactions } = useDashboard();
@@ -55,10 +56,25 @@ const SummaryCards = () => {
     }
   ];
 
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    show: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.1
+      }
+    }
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 20 },
+    show: { opacity: 1, y: 0, transition: { type: 'spring', stiffness: 300, damping: 24 } }
+  };
+
   return (
-    <div style={gridStyle}>
+    <motion.div style={gridStyle} variants={containerVariants} initial="hidden" animate="show">
       {cards.map((card, index) => (
-        <div key={index} className="Card" style={cardStyle}>
+        <motion.div key={index} variants={itemVariants} className="Card" style={cardStyle}>
           <div style={contentStyle}>
             <div style={{...iconWrapperStyle, backgroundColor: card.bgColor, color: card.color}}>
               <card.icon size={24} />
@@ -68,9 +84,9 @@ const SummaryCards = () => {
               <p style={amountStyle}>{formatCurrency(card.amount)}</p>
             </div>
           </div>
-        </div>
+        </motion.div>
       ))}
-    </div>
+    </motion.div>
   );
 };
 

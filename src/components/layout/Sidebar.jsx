@@ -1,9 +1,9 @@
 import React from 'react';
 import { useDashboard } from '../../context/DashboardContext';
-import { LayoutDashboard, ReceiptText, BarChart3, Sun, Moon, LogIn, Users } from 'lucide-react';
+import { LayoutDashboard, ReceiptText, BarChart3, LogIn, Users } from 'lucide-react';
 
 const Sidebar = ({ currentView, setCurrentView }) => {
-  const { role, setRole, theme, toggleTheme } = useDashboard();
+  const { role, setRole } = useDashboard();
 
   const handleRoleSwitch = () => {
     setRole(role === 'Admin' ? 'Viewer' : 'Admin');
@@ -41,7 +41,7 @@ const Sidebar = ({ currentView, setCurrentView }) => {
       </nav>
 
       <div style={footerStyle}>
-        <div style={flexCenterBetween} className="mb-4">
+        <div style={flexCenterBetween}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--color-text-secondary)', fontSize: '0.875rem' }}>
             <Users size={16} />
             <span>{role} Role</span>
@@ -54,24 +54,11 @@ const Sidebar = ({ currentView, setCurrentView }) => {
             <LogIn size={16} />
           </button>
         </div>
-
-        <button 
-          className="Btn BtnSecondary" 
-          onClick={toggleTheme} 
-          style={{ width: '100%', justifyContent: 'center' }}
-        >
-          {theme === 'light' ? (
-            <><Moon size={16} /> Dark Mode</>
-          ) : (
-            <><Sun size={16} /> Light Mode</>
-          )}
-        </button>
       </div>
     </aside>
   );
 };
 
-// Inline styles for simplicity & isolation from global CSS (except variables)
 const sidebarStyle = {
   width: '260px',
   backgroundColor: 'var(--color-bg-secondary)',
@@ -133,7 +120,6 @@ const flexCenterBetween = {
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'space-between',
-  marginBottom: '1rem'
 };
 
 export default Sidebar;
